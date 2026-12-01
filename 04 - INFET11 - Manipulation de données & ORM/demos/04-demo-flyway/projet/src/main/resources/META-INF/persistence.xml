@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
+             version="3.0">
+
+    <!-- Unité de persistance : son nom est repris dans Persistence.createEntityManagerFactory("library") -->
+    <persistence-unit name="library">
+        <class>fr.cesi.library.Book</class>
+
+        <properties>
+            <!-- Connexion à la base : un fichier SQLite créé dans le dossier courant -->
+            <property name="jakarta.persistence.jdbc.driver" value="org.sqlite.JDBC"/>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:sqlite:library.db"/>
+            <property name="hibernate.dialect" value="org.hibernate.community.dialect.SQLiteDialect"/>
+
+            <!-- Flyway crée le schéma : Hibernate vérifie seulement qu'il correspond aux entités -->
+            <property name="hibernate.hbm2ddl.auto" value="validate"/>
+
+            <!-- Affiche dans la console le SQL généré -->
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
+        </properties>
+    </persistence-unit>
+</persistence>

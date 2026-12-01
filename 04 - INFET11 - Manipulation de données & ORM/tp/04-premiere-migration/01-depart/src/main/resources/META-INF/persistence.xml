@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
+             version="3.0">
+
+    <!-- Unité de persistance : son nom est repris dans Persistence.createEntityManagerFactory("invoicing") -->
+    <persistence-unit name="invoicing">
+        <class>fr.cesi.invoicing.Customer</class>
+        <class>fr.cesi.invoicing.Invoice</class>
+        <class>fr.cesi.invoicing.InvoiceLine</class>
+
+        <properties>
+            <!-- Connexion à la base : un fichier SQLite créé dans le dossier courant -->
+            <property name="jakarta.persistence.jdbc.driver" value="org.sqlite.JDBC"/>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:sqlite:invoicing.db"/>
+            <property name="hibernate.dialect" value="org.hibernate.community.dialect.SQLiteDialect"/>
+
+            <!-- TODO (étape 2) : Flyway va créer le schéma, Hibernate doit seulement le vérifier -->
+            <property name="hibernate.hbm2ddl.auto" value="create"/>
+            <!-- Clé primaire en première colonne : sans cela, le dialecte SQLite peut créer l'id sans type, donc sans auto-incrément -->
+            <property name="hibernate.column_ordering_strategy" value="legacy"/>
+
+            <!-- Affiche dans la console le SQL généré -->
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
+        </properties>
+    </persistence-unit>
+</persistence>
