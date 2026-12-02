@@ -1,0 +1,24 @@
+# PostgreSQL pour la démo, et un conteneur Maven qui le joint par le nom "postgres"
+#   docker compose up -d postgres
+#   docker compose run --rm app mvn -q compile exec:java -Dexec.args="postgresql"
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: library
+      POSTGRES_USER: demo
+      POSTGRES_PASSWORD: demo
+    ports:
+      - "5432:5432"
+
+  app:
+    image: maven:3.9.16-eclipse-temurin-21
+    working_dir: /app
+    volumes:
+      - .:/app
+      - maven-repo:/root/.m2
+    depends_on:
+      - postgres
+
+volumes:
+  maven-repo:
