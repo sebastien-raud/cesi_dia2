@@ -1,0 +1,30 @@
+[
+    {
+        "id": 1,
+        "name": "Table en chêne",
+        "category": "Salle à manger",
+        "price": 890,
+        "sale_rate": 0.10
+    },
+    {
+        "id": 2,
+        "name": "Chaise bistrot",
+        "category": "Bar",
+        "price": 149,
+        "sale_rate": 0.20
+    },
+    {
+        "id": 3,
+        "name": "Tabouret d'atelier",
+        "category": "Bar",
+        "price": 95,
+        "sale_rate": 0.15
+    },
+    {
+        "id": 4,
+        "name": "Bibliothèque en noyer",
+        "category": "Salon",
+        "price": 620,
+        "sale_rate": 0.10
+    }
+]
